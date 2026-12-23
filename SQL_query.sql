@@ -1,4 +1,4 @@
--- Run once in your Azure SQL database
+-- Running in the Azure SQL database
 CREATE TABLE dbo.Account (
     account_id INT PRIMARY KEY, account_name NVARCHAR(40), account_type NVARCHAR(10),
     base_budget DECIMAL(14,2));
@@ -88,5 +88,5 @@ LEFT JOIN actual c ON c.month_start = p.month_start
 LEFT JOIN actual l ON l.month_start = DATEADD(YEAR, -1, p.month_start)
      AND l.account_id = p.account_id AND l.region = p.region;
 GO
--- Load the history
+-- Loading the history
 EXEC dbo.LoadTransactions;
