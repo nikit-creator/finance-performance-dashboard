@@ -27,8 +27,6 @@ Azure Data Factory (every 15 minutes) → stored procedure → Azure SQL Databas
 
 Values change as new data loads.
 
-
-
 ## Steps
 1. Create an Azure SQL Database and run `sql/setup.sql`.
 2. In Azure Data Factory, create a pipeline with a Stored procedure activity for `dbo.LoadTransactions`, add a schedule trigger and publish.
