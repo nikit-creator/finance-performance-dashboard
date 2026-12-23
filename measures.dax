@@ -1,0 +1,14 @@
+// Create each as a separate measure on the vFinance table
+Revenue = CALCULATE(SUM(vFinance[actual]), vFinance[account_type] = "Revenue")
+COGS = CALCULATE(SUM(vFinance[actual]), vFinance[account_type] = "COGS")
+Opex = CALCULATE(SUM(vFinance[actual]), vFinance[account_type] = "Opex")
+Gross Profit = [Revenue] - [COGS]
+Net Profit = [Gross Profit] - [Opex]
+Gross Margin % = DIVIDE([Gross Profit], [Revenue])
+Net Margin % = DIVIDE([Net Profit], [Revenue])
+Budget Revenue = CALCULATE(SUM(vFinance[budget]), vFinance[account_type] = "Revenue")
+Revenue vs Budget % = DIVIDE([Revenue] - [Budget Revenue], [Budget Revenue])
+Budget Net Profit = [Budget Revenue] - CALCULATE(SUM(vFinance[budget]), vFinance[account_type] <> "Revenue")
+Net Profit Variance = [Net Profit] - [Budget Net Profit]
+Revenue Last Year = CALCULATE(SUM(vFinance[last_year]), vFinance[account_type] = "Revenue")
+Revenue YoY % = IF(NOT ISBLANK([Revenue Last Year]), DIVIDE(CALCULATE([Revenue], NOT ISBLANK(vFinance[last_year])) - [Revenue Last Year], [Revenue Last Year]))
