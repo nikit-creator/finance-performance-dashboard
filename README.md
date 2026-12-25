@@ -1,4 +1,4 @@
-# finance-performance-dashboard
+# Finance-performance-dashboard
 An Azure SQL and Power BI dashboard for a fictional company.
 ## Business problem
 Management needs to know: Are we profitable? Are we meeting budget? Where are we falling short? Have we grown since last year?
