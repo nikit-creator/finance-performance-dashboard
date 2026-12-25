@@ -28,9 +28,9 @@ Azure Data Factory (every 15 minutes) → stored procedure → Azure SQL Databas
 Values change as new data loads.
 
 ## Steps
-1. Create an Azure SQL Database and run `sql/setup.sql`.
-2. In Azure Data Factory, create a pipeline with a Stored procedure activity for `dbo.LoadTransactions`, add a schedule trigger and publish.
-3. Add your IP address to the SQL server firewall.
-4. Open the `.pbix` file and change the data source to your server and database. To build it from scratch, use `powerbi/measures.dax`.
+1. Create an Azure SQL Database and run `SQL_query.sql`.
+3. In Azure Data Factory, create a pipeline with a Stored procedure activity for `dbo.LoadTransactions`, add a schedule trigger and publish.
+4. Add your IP address to the SQL server firewall.
+5. Open the `.pbix` file and change the data source to your server and database. To build it from scratch, use `powerbi/measures.dax`.
 
 Stop the trigger when not in use to limit Azure costs. Never commit passwords.
