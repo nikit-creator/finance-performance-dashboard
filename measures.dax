@@ -1,4 +1,4 @@
-// Create each as a separate measure on the vFinance table
+// Creating each as a separate measure on the vFinance table
 Revenue = CALCULATE(SUM(vFinance[actual]), vFinance[account_type] = "Revenue")
 COGS = CALCULATE(SUM(vFinance[actual]), vFinance[account_type] = "COGS")
 Opex = CALCULATE(SUM(vFinance[actual]), vFinance[account_type] = "Opex")
